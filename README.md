@@ -44,3 +44,7 @@ cd frontend && npm run typecheck && npm test
 - 로그인 시도 횟수를 제한하지 않는다.
 - DB 스키마를 바꾸는 마이그레이션 도구가 없다.
 - SQLite에서만 시험했다.
+
+## 병합 절차
+
+이 저장소는 [ai-native-sdlc](https://github.com/ai-native-sdlc-lab/ai-native-sdlc) 하네스를 시험하는 샘플이다. PR은 `quality-gate`를 통과하고 역할별 승인을 받아야 병합된다. 기준은 `.sdlc/policy.toml`에 있다. 한 사람이 모든 역할을 맡으므로 승인 기록은 **모의 역할**이다.
