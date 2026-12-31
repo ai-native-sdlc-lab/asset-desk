@@ -14,7 +14,15 @@ settings_paths = [
     "frontend/tsconfig.json",
     "frontend/vite.config.ts",
 ]
-other_paths = [".gitignore", "README.md", "frontend/src/**/*.css"]
+other_paths = [
+    ".gitattributes",
+    ".gitignore",
+    "README.md",
+    "aidlc/**/*.json",
+    "aidlc/**/*.md",
+    "aidlc/**/.gitkeep",
+    "frontend/src/**/*.css",
+]
 
 [coverage]
 changed_lines = 80
