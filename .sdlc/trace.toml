@@ -1,0 +1,41 @@
+# 요구사항을 확인하는 테스트. 이름은 `묶음::클래스::이름`이며 매개변수는 적지 않는다.
+
+[links]
+"REQ-001" = [
+    "api::tests.test_auth::test_session_expires_after_eight_hours",
+    "api::tests.test_auth::test_logout_invalidates_the_token",
+    "web::src/App.test.tsx::로그인이 만료되면 로그인 화면으로 돌아간다",
+]
+"REQ-002" = [
+    "api::tests.test_items::test_manager_creates_item_and_member_sees_it",
+    "api::tests.test_items::test_member_cannot_create_item",
+    "api::tests.test_items::test_duplicate_name_is_rejected",
+    "api::tests.test_items::test_item_boundaries",
+    "web::src/App.test.tsx::직원에게는 승인과 비품 등록이 보이지 않는다",
+]
+"REQ-003" = [
+    "api::tests.test_loans::test_request_boundaries",
+    "api::tests.test_loans::test_unknown_item",
+]
+"REQ-004" = [
+    "api::tests.test_loans::test_loan_from_request_to_return",
+    "api::tests.test_loans::test_stock_is_checked_again_on_approval",
+    "api::tests.test_loans::test_concurrent_approvals_do_not_exceed_stock",
+]
+"REQ-005" = [
+    "api::tests.test_loans::test_member_cannot_approve_or_reject",
+    "api::tests.test_loans::test_manager_cannot_decide_own_request",
+    "api::tests.test_loans::test_reject_needs_reason_and_keeps_stock",
+    "web::src/App.test.tsx::관리자는 남의 신청만 처리할 수 있다",
+    "web::src/App.test.tsx::사유를 적어야 반려할 수 있다",
+]
+"REQ-006" = [
+    "api::tests.test_loans::test_decision_and_return_happen_only_once",
+    "api::tests.test_loans::test_member_sees_only_own_loans",
+]
+"REQ-007" = ["api::tests.test_loans::test_member_sees_only_own_loans"]
+"REQ-008" = [
+    "api::tests.test_loans::test_overdue_starts_the_day_after_due_date",
+    "api::tests.test_loans::test_today_follows_seoul_time",
+    "web::src/App.test.tsx::날짜는 서울 시간을 따른다",
+]

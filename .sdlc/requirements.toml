@@ -1,0 +1,41 @@
+# 요구사항의 내용은 source에 있다. 원문의 뜻이 바뀌면 revision을 올린다.
+
+[[requirements]]
+id = "REQ-001"
+title = "로그인은 8시간 동안 유지된다"
+source = "README.md#업무-규칙"
+
+[[requirements]]
+id = "REQ-002"
+title = "관리자만 비품을 등록하며 이름과 수량에 제한이 있다"
+source = "README.md#업무-규칙"
+
+[[requirements]]
+id = "REQ-003"
+title = "대여 신청의 수량과 반납 기한에 제한이 있다"
+source = "README.md#업무-규칙"
+
+[[requirements]]
+id = "REQ-004"
+title = "신청과 승인 시점에 재고를 확인한다"
+source = "README.md#업무-규칙"
+
+[[requirements]]
+id = "REQ-005"
+title = "관리자만 남의 신청을 승인하거나 사유를 적어 반려한다"
+source = "README.md#업무-규칙"
+
+[[requirements]]
+id = "REQ-006"
+title = "빌린 사람이나 관리자가 반납을 처리한다"
+source = "README.md#업무-규칙"
+
+[[requirements]]
+id = "REQ-007"
+title = "직원은 자기 대여만, 관리자는 모든 대여를 본다"
+source = "README.md#업무-규칙"
+
+[[requirements]]
+id = "REQ-008"
+title = "연체와 날짜는 서울 시간을 따른다"
+source = "README.md#업무-규칙"

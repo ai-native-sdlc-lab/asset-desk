@@ -1,0 +1,69 @@
+# 이 프로젝트의 합격 기준. 바꾸려면 관리자의 승인이 필요하다.
+max_mode = "autonomous"
+sensitive_paths = [
+    "backend/app/main.py",
+    "backend/app/security.py",
+    "backend/app/services.py",
+]
+settings_paths = [
+    "backend/pyproject.toml",
+    "backend/uv.lock",
+    "frontend/index.html",
+    "frontend/package-lock.json",
+    "frontend/package.json",
+    "frontend/tsconfig.json",
+    "frontend/vite.config.ts",
+]
+other_paths = [".gitignore", "README.md", "frontend/src/**/*.css"]
+
+[coverage]
+changed_lines = 80
+changed_branches = 70
+max_drop = 1.0
+
+[scan]
+high_severity = 7.0
+semgrep_rules = [
+    "javascript/browser/security",
+    "javascript/lang/security",
+    "python/cryptography",
+    "python/fastapi",
+    "python/lang/security",
+    "python/sqlalchemy",
+    "typescript/react/security",
+]
+
+[[suites]]
+name = "api"
+dir = "backend"
+setup = [["uv", "sync", "--locked"]]
+test = [
+    ["uv", "run", "--no-sync", "coverage", "run", "--branch", "--source=app", "-m", "pytest", "-q", "--junitxml=gate-junit.xml"],
+]
+report = [["uv", "run", "--no-sync", "coverage", "lcov", "-o", "gate-coverage.lcov"]]
+checks = [
+    ["uv", "run", "--no-sync", "ruff", "check", "."],
+    ["uv", "run", "--no-sync", "mypy"],
+]
+clean = [".coverage"]
+junit = "gate-junit.xml"
+coverage = "gate-coverage.lcov"
+sources = ["backend/app/**/*.py"]
+tests = ["backend/tests/**"]
+
+[[suites]]
+name = "web"
+dir = "frontend"
+setup = [["npm", "ci"]]
+build = [["node_modules/.bin/tsc", "--noEmit"]]
+test = [[
+    "node_modules/.bin/vitest", "run",
+    "--reporter=junit", "--outputFile=gate-junit.xml",
+    "--coverage.enabled", "--coverage.reportOnFailure", "--coverage.provider=v8", "--coverage.include=src/**",
+    "--coverage.reporter=lcovonly", "--coverage.reportsDirectory=gate-coverage",
+]]
+clean = ["gate-coverage"]
+junit = "gate-junit.xml"
+coverage = "gate-coverage/lcov.info"
+sources = ["frontend/src/**/*.ts", "frontend/src/**/*.tsx"]
+tests = ["frontend/src/**/*.test.ts", "frontend/src/**/*.test.tsx"]
