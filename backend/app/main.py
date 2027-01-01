@@ -122,8 +122,8 @@ def extend_loan(loan_id: int, body: LoanExtend, user: CurrentUser, db: Db, now: 
 
 
 @router.get("/loans/{loan_id}/extension")
-def get_extension(loan_id: int, _user: CurrentUser, db: Db) -> ExtensionRead:
-    extension = services.get_extension(db, loan_id)
+def get_extension(loan_id: int, user: CurrentUser, db: Db) -> ExtensionRead:
+    extension = services.get_extension(db, user, loan_id)
     return ExtensionRead(
         previous_due_date=extension.previous_due_date,
         new_due_date=extension.new_due_date,

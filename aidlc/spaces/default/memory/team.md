@@ -60,15 +60,16 @@
 <!-- Self-learning loop appends here. -->
 
 ## Rules from the sdlc-verify plugin
-<!-- plugin:sdlc-verify:rules:0:1f949bc3 -->
+<!-- plugin:sdlc-verify:rules:0:ec7e36f7 -->
 <!-- The sdlc-verify plugin owns this section and plugin sync rewrites it; put the team's own rules in team.md, outside this section. -->
 ### 품질 게이트
 
 - 병합, 배포, 승인은 사람이 한다. 커밋과 푸시는 사람이 요청할 때만 한다.
 - 테스트를 지우거나 약하게 만들거나 검사를 꺼서 통과시키지 않는다.
 - 합격 기준(`.sdlc/policy.toml`)과 CI 설정(`.github/`)은 고치지 않는다. 바꿔야 하면 사람에게 이유를 설명한다.
+- 커밋하기 직전에 `bun .claude/tools/sdlc-verify-checkpoints.ts <작업 폴더>`를 실행해 단계별 승인을 작업 기록에 옮긴다. 이 값은 손으로 적거나 고치지 않는다.
 - 비밀키나 개인정보를 발견하면 값은 쓰지 않고 위치만 알린다.
-<!-- /plugin:sdlc-verify:rules:0:1f949bc3 -->
+<!-- /plugin:sdlc-verify:rules:0:ec7e36f7 -->
 
 ## Rules from the test-pro plugin
 <!-- plugin:test-pro:rules:0:288bead8 -->

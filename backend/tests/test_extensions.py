@@ -652,3 +652,34 @@ def test_history_requires_login(client, manager, member, laptop):
     response = read_history(client, {}, loan_id)
 
     assert (response.status_code, response.json()) == (401, {"detail": "로그인이 필요합니다"})
+
+
+def test_history_of_someone_elses_loan_is_hidden(client, manager, member, login, laptop):
+    loan_id = approved_loan(client, member, manager, laptop)
+    assert extend(client, member, loan_id).status_code == 200
+
+    assert_reason(read_history(client, login("other"), loan_id), NOT_FOUND)
+
+
+def test_history_does_not_reveal_which_loans_exist_or_were_extended(
+    client, manager, member, login, laptop
+):
+    extended, untouched = (approved_loan(client, member, manager, laptop) for _ in range(2))
+    assert extend(client, member, extended).status_code == 200
+    other = login("other")
+
+    responses = [read_history(client, other, loan_id) for loan_id in (extended, untouched, 999)]
+
+    answers = [(response.status_code, response.json()) for response in responses]
+    assert answers == [answers[-1]] * 3
+
+
+@pytest.mark.parametrize("viewer", ["member", "manager"])
+def test_history_of_a_missing_loan_is_a_missing_loan(client, login, viewer):
+    assert_reason(read_history(client, login(viewer), 999), NOT_FOUND)
+
+
+def test_manager_is_told_that_a_loan_was_never_extended(client, manager, member, laptop):
+    loan_id = approved_loan(client, member, manager, laptop)
+
+    assert_reason(read_history(client, manager, loan_id), (404, "연장 기록이 없습니다"))

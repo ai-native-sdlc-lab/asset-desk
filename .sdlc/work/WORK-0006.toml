@@ -1,0 +1,35 @@
+id = "WORK-0006"
+title = "다른 직원의 대여 연장 기록을 볼 수 없게 한다"
+kind = "vulnerability"
+mode = "manual"
+defects = ["VULN-0001"]
+
+[[checkpoints]]
+name = "reverse-engineering"
+result = "confirmed"
+note = "승인을 요청하고 637초 뒤에 답함"
+
+[[checkpoints]]
+name = "requirements-analysis"
+result = "confirmed"
+note = "승인을 요청하고 36초 뒤에 답함"
+
+[[checkpoints]]
+name = "nfr-requirements"
+result = "confirmed"
+note = "승인을 요청하고 19초 뒤에 답함"
+
+[[checkpoints]]
+name = "code-generation 계획"
+result = "confirmed"
+note = "승인을 요청하고 826초 뒤에 답함"
+
+[[checkpoints]]
+name = "code-generation"
+result = "confirmed"
+note = "승인을 요청하고 18초 뒤에 답함"
+
+[[checkpoints]]
+name = "build-and-test"
+result = "confirmed"
+note = "승인을 요청하고 875초 뒤에 답함"

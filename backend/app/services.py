@@ -236,11 +236,12 @@ def extend_loan(db: Session, actor: User, loan_id: int, due_date: date, now: dat
         raise
 
 
-def get_extension(db: Session, loan_id: int) -> LoanExtension:
+def get_extension(db: Session, actor: User, loan_id: int) -> LoanExtension:
+    loan = _get_visible_loan(db, actor, loan_id)
     extension = db.scalar(
         select(LoanExtension)
         .options(joinedload(LoanExtension.extended_by))
-        .where(LoanExtension.loan_id == loan_id)
+        .where(LoanExtension.loan_id == loan.id)
     )
     if extension is None:
         raise NotFound("연장 기록이 없습니다")

@@ -6,5 +6,13 @@
     "scope": "classic",
     "status": "complete",
     "request": "1ab8aea4"
+  },
+  {
+    "uuid": "01a2d129-d4a5-7b85-a851-e610fcf353bc",
+    "slug": "vuln-0001-fix",
+    "dirName": "270101-vuln-0001-fix",
+    "scope": "security-patch",
+    "status": "complete",
+    "request": "693df8c6"
   }
 ]
