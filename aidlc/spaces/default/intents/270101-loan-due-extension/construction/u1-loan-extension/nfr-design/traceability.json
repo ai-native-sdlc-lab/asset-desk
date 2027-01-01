@@ -1,0 +1,42 @@
+{
+  "stage": "nfr-design",
+  "unit": "u1-loan-extension",
+  "upstream_ids": [
+    "NFR1.1",
+    "NFR1.2",
+    "NFR1.3",
+    "NFR2.1",
+    "NFR2.2",
+    "NFR3.1",
+    "NFR3.2",
+    "NFR4.1",
+    "NFR4.2",
+    "NFR4.3",
+    "NFR4.4",
+    "NFR5.1",
+    "NFR6.1",
+    "NFR6.2",
+    "NFR7.1",
+    "NFR7.2",
+    "NFR7.3"
+  ],
+  "coverage": [
+    { "id": "NFR1.1", "status": "OK", "target": "기한이 검사할 때와 같을 때만 바꾸기, 유일 인덱스(scalability-design.md)" },
+    { "id": "NFR1.2", "status": "OK", "target": "아직 대여 중일 때만 바꾸기(scalability-design.md)" },
+    { "id": "NFR1.3", "status": "OK", "target": "되돌리고 다시 읽어 같은 검사를 한 번 더 하기(scalability-design.md)" },
+    { "id": "NFR2.1", "status": "OK", "target": "한 트랜잭션에 담아 한 번만 저장하기(reliability-design.md)" },
+    { "id": "NFR2.2", "status": "OK", "target": "실패하면 다시 읽어 이유를 정하고, 이유가 없으면 오류를 그대로 올리기(reliability-design.md)" },
+    { "id": "NFR3.1", "status": "OK", "target": "새 테이블만 만들고 기존 테이블은 그대로 두기(reliability-design.md)" },
+    { "id": "NFR3.2", "status": "OK", "target": "이미 있는 테이블은 다시 만들지 않기(reliability-design.md)" },
+    { "id": "NFR4.1", "status": "OK", "target": "모든 대여 요청이 쓰는 로그인 확인(security-design.md)" },
+    { "id": "NFR4.2", "status": "OK", "target": "반납이 쓰는 볼 수 있는 대여 확인(security-design.md)" },
+    { "id": "NFR4.3", "status": "OK", "target": "모든 조건을 services.py에서 검사하기(security-design.md)" },
+    { "id": "NFR4.4", "status": "OK", "target": "응답에 extended만 더하기(security-design.md)" },
+    { "id": "NFR5.1", "status": "OK", "target": "목록의 질의 하나로 연장 기록까지 읽기(performance-design.md)" },
+    { "id": "NFR6.1", "status": "OK", "target": "이름과 설명으로 찾는 화면 테스트(test-pro-test-harness-design.md)" },
+    { "id": "NFR6.2", "status": "OK", "target": "키보드 화면 테스트와 브라우저 확인 B3(test-pro-test-harness-design.md)" },
+    { "id": "NFR7.1", "status": "OK", "target": "지금 있는 도구로 전체 테스트 돌리기(test-pro-test-harness-design.md)" },
+    { "id": "NFR7.2", "status": "OK", "target": "Build and Test의 게이트가 main과 비교해 재기(test-pro-test-harness-design.md)" },
+    { "id": "NFR7.3", "status": "OK", "target": "승인받은 확인 명령의 ruff, mypy, tsc(test-pro-test-harness-design.md)" }
+  ]
+}

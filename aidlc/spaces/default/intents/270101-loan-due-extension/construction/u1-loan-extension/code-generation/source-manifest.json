@@ -1,0 +1,10 @@
+{
+  "stage": "code-generation",
+  "unit": "u1-loan-extension",
+  "version": 1,
+  "writes": [
+    { "path": "backend/tests/test_extensions.py" },
+    { "path": "frontend/src/App.test.tsx" },
+    { "path": "frontend/src/api.ts" }
+  ]
+}

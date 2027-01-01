@@ -1,0 +1,594 @@
+{
+  "tests": [
+    {
+      "id": "api::tests.test_auth::test_wrong_password_and_unknown_user_look_the_same",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_auth::test_api_requires_login",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_auth::test_session_expires_after_eight_hours",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_auth::test_logout_invalidates_the_token",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_extensions::test_starting_on_an_old_database_only_adds_the_extension_table",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_extensions::test_old_loan_is_extended_and_stays_extended_after_a_restart",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_extensions::test_database_refuses_a_second_record_of_the_same_loan",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_extensions::test_loan_responses_only_gain_whether_it_was_extended",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_extensions::test_listing_takes_as_many_queries_for_20_loans_as_for_one",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_extensions::test_borrower_extends_and_only_the_due_date_changes",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_extensions::test_extended_loan_is_overdue_the_day_after_the_new_due_date",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_extensions::test_manager_extends_loans_of_others_and_their_own[member]",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_extensions::test_manager_extends_loans_of_others_and_their_own[manager]",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_extensions::test_record_keeps_both_due_dates_who_extended_and_when",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_extensions::test_list_tells_extended_loans_from_the_others",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_extensions::test_extending_requires_login",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_extensions::test_loan_of_someone_else_looks_like_a_missing_one[body0-404]",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_extensions::test_loan_of_someone_else_looks_like_a_missing_one[body1-404]",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_extensions::test_loan_of_someone_else_looks_like_a_missing_one[body2-422]",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_extensions::test_loan_of_someone_else_looks_like_a_missing_one[body3-422]",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_extensions::test_loan_of_someone_else_looks_like_a_missing_one[body4-422]",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_extensions::test_missing_or_malformed_date_changes_nothing[body0]",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_extensions::test_missing_or_malformed_date_changes_nothing[body1]",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_extensions::test_missing_or_malformed_date_changes_nothing[body2]",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_extensions::test_new_due_date_must_be_later_than_the_current_one",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_extensions::test_new_due_date_is_at_most_30_days_from_today",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_extensions::test_30_days_are_counted_from_the_seoul_date",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_extensions::test_second_extension_is_refused_whoever_went_first[member]",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_extensions::test_second_extension_is_refused_whoever_went_first[manager]",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_extensions::test_loan_that_is_not_on_loan_cannot_be_extended[steps0-requested]",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_extensions::test_loan_that_is_not_on_loan_cannot_be_extended[steps1-rejected]",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_extensions::test_loan_that_is_not_on_loan_cannot_be_extended[steps2-returned]",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_extensions::test_loan_due_today_is_extended_but_an_overdue_one_stays_overdue",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_extensions::test_first_reason_in_the_agreed_order_is_reported",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_extensions::test_only_one_of_simultaneous_extensions_succeeds",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_extensions::test_extension_loses_to_the_request_that_finished_first[return-None-reason0-left0-records0]",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_extensions::test_extension_loses_to_the_request_that_finished_first[extend-body1-reason1-left1-records1]",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_extensions::test_due_date_changed_for_an_unknown_reason_is_refused",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_extensions::test_record_that_appeared_while_saving_means_already_extended",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_extensions::test_failure_to_save_the_record_keeps_the_old_due_date[constraint]",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_extensions::test_failure_to_save_the_record_keeps_the_old_due_date[other]",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_items::test_manager_creates_item_and_member_sees_it",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_items::test_member_cannot_create_item",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_items::test_duplicate_name_is_rejected",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_items::test_item_boundaries[\\uac00-1-201]",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_items::test_item_boundaries[\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00\\uac00-1000-201]",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_items::test_item_boundaries[-1-422]",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_items::test_item_boundaries[   -1-422]",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_items::test_item_boundaries[name4-1-422]",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_items::test_item_boundaries[\\ubaa8\\ub2c8\\ud130-0-422]",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_items::test_item_boundaries[\\ubaa8\\ub2c8\\ud130-1001-422]",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_loans::test_loan_from_request_to_return",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_loans::test_request_boundaries[1-2026-03-10-201]",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_loans::test_request_boundaries[3-2026-04-09-201]",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_loans::test_request_boundaries[0-2026-03-20-422]",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_loans::test_request_boundaries[6-2026-03-20-422]",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_loans::test_request_boundaries[4-2026-03-20-409]",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_loans::test_request_boundaries[1-2026-03-09-422]",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_loans::test_request_boundaries[1-2026-04-10-422]",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_loans::test_today_follows_seoul_time",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_loans::test_unknown_item",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_loans::test_member_cannot_approve_or_reject",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_loans::test_manager_cannot_decide_own_request",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_loans::test_reject_needs_reason_and_keeps_stock",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_loans::test_decision_and_return_happen_only_once",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_loans::test_stock_is_checked_again_on_approval",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_loans::test_concurrent_approvals_do_not_exceed_stock",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_loans::test_member_sees_only_own_loans",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_loans::test_overdue_starts_the_day_after_due_date",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_users::test_password_is_stored_as_salted_hash",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_users::test_duplicate_username_is_rejected",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_users::test_invalid_user_is_rejected[-aaaaaaaaaa]",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_users::test_invalid_user_is_rejected[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-aaaaaaaaaa]",
+      "status": "passed"
+    },
+    {
+      "id": "api::tests.test_users::test_invalid_user_is_rejected[kim-aaaaaaaaa]",
+      "status": "passed"
+    },
+    {
+      "id": "web::src/App.test.tsx::로그인에 실패하면 서버의 메시지를 보여준다",
+      "status": "passed"
+    },
+    {
+      "id": "web::src/App.test.tsx::직원에게는 승인과 비품 등록이 보이지 않는다",
+      "status": "passed"
+    },
+    {
+      "id": "web::src/App.test.tsx::관리자는 남의 신청만 처리할 수 있다",
+      "status": "passed"
+    },
+    {
+      "id": "web::src/App.test.tsx::사유를 적어야 반려할 수 있다",
+      "status": "passed"
+    },
+    {
+      "id": "web::src/App.test.tsx::서버가 거절하면 이유를 보여준다",
+      "status": "passed"
+    },
+    {
+      "id": "web::src/App.test.tsx::로그인이 만료되면 로그인 화면으로 돌아간다",
+      "status": "passed"
+    },
+    {
+      "id": "web::src/App.test.tsx::날짜는 서울 시간을 따른다",
+      "status": "passed"
+    },
+    {
+      "id": "web::src/App.test.tsx::새 반납 기한은 기한 다음 날부터 30일 뒤까지이고 한 번뿐이라는 설명이 이어져 있다",
+      "status": "passed"
+    },
+    {
+      "id": "web::src/App.test.tsx::날짜를 골라 연장하면 새 기한과 연장함이 보이고 연장 입력이 사라진다",
+      "status": "passed"
+    },
+    {
+      "id": "web::src/App.test.tsx::키보드만으로 연장한다",
+      "status": "passed"
+    },
+    {
+      "id": "web::src/App.test.tsx::관리자는 남의 대여도 연장한다",
+      "status": "passed"
+    },
+    {
+      "id": "web::src/App.test.tsx::기한이 오늘인 대여에도 연장 입력이 있다",
+      "status": "passed"
+    },
+    {
+      "id": "web::src/App.test.tsx::연장할 수 없는 대여에는 연장 입력과 안내가 없다",
+      "status": "passed"
+    },
+    {
+      "id": "web::src/App.test.tsx::연장함은 연장한 대여에만 상태와 상관없이 보인다",
+      "status": "passed"
+    },
+    {
+      "id": "web::src/App.test.tsx::연장이 거절되면 서버의 이유가 보이고 고른 날짜가 남으며 목록을 다시 읽지 않는다",
+      "status": "passed"
+    },
+    {
+      "id": "web::src/App.test.tsx::서버에 연결하지 못해도 고른 날짜가 남는다",
+      "status": "passed"
+    },
+    {
+      "id": "web::src/App.test.tsx::처리하는 동안에는 연장 버튼이 꺼져 두 번 눌러도 한 번만 보낸다",
+      "status": "passed"
+    }
+  ],
+  "requirements": {
+    "FR1.1": {
+      "covered": true,
+      "test_ids": [
+        "api::tests.test_extensions::test_borrower_extends_and_only_the_due_date_changes",
+        "web::src/App.test.tsx::날짜를 골라 연장하면 새 기한과 연장함이 보이고 연장 입력이 사라진다"
+      ]
+    },
+    "FR1.2": {
+      "covered": true,
+      "test_ids": [
+        "api::tests.test_extensions::test_manager_extends_loans_of_others_and_their_own[member]",
+        "api::tests.test_extensions::test_manager_extends_loans_of_others_and_their_own[manager]",
+        "web::src/App.test.tsx::관리자는 남의 대여도 연장한다"
+      ]
+    },
+    "FR1.3": {
+      "covered": true,
+      "test_ids": [
+        "api::tests.test_extensions::test_borrower_extends_and_only_the_due_date_changes",
+        "api::tests.test_extensions::test_extended_loan_is_overdue_the_day_after_the_new_due_date"
+      ]
+    },
+    "FR1.4": {
+      "covered": true,
+      "test_ids": [
+        "api::tests.test_extensions::test_loan_of_someone_else_looks_like_a_missing_one[body0-404]",
+        "api::tests.test_extensions::test_loan_of_someone_else_looks_like_a_missing_one[body1-404]",
+        "api::tests.test_extensions::test_loan_of_someone_else_looks_like_a_missing_one[body2-422]",
+        "api::tests.test_extensions::test_loan_of_someone_else_looks_like_a_missing_one[body3-422]",
+        "api::tests.test_extensions::test_loan_of_someone_else_looks_like_a_missing_one[body4-422]"
+      ]
+    },
+    "FR2.1": {
+      "covered": true,
+      "test_ids": [
+        "api::tests.test_extensions::test_loan_that_is_not_on_loan_cannot_be_extended[steps0-requested]",
+        "api::tests.test_extensions::test_loan_that_is_not_on_loan_cannot_be_extended[steps1-rejected]",
+        "api::tests.test_extensions::test_loan_that_is_not_on_loan_cannot_be_extended[steps2-returned]"
+      ]
+    },
+    "FR2.2": {
+      "covered": true,
+      "test_ids": [
+        "api::tests.test_extensions::test_loan_due_today_is_extended_but_an_overdue_one_stays_overdue"
+      ]
+    },
+    "FR2.3": {
+      "covered": true,
+      "test_ids": [
+        "api::tests.test_extensions::test_new_due_date_must_be_later_than_the_current_one"
+      ]
+    },
+    "FR2.4": {
+      "covered": true,
+      "test_ids": [
+        "api::tests.test_extensions::test_new_due_date_is_at_most_30_days_from_today",
+        "api::tests.test_extensions::test_30_days_are_counted_from_the_seoul_date"
+      ]
+    },
+    "FR2.5": {
+      "covered": true,
+      "test_ids": [
+        "api::tests.test_extensions::test_second_extension_is_refused_whoever_went_first[member]",
+        "api::tests.test_extensions::test_second_extension_is_refused_whoever_went_first[manager]"
+      ]
+    },
+    "FR2.6": {
+      "covered": true,
+      "test_ids": [
+        "api::tests.test_extensions::test_first_reason_in_the_agreed_order_is_reported",
+        "api::tests.test_extensions::test_due_date_changed_for_an_unknown_reason_is_refused"
+      ]
+    },
+    "FR3.1": {
+      "covered": true,
+      "test_ids": [
+        "api::tests.test_extensions::test_record_keeps_both_due_dates_who_extended_and_when",
+        "api::tests.test_extensions::test_database_refuses_a_second_record_of_the_same_loan"
+      ]
+    },
+    "FR3.2": {
+      "covered": true,
+      "test_ids": [
+        "api::tests.test_extensions::test_list_tells_extended_loans_from_the_others",
+        "api::tests.test_extensions::test_loan_responses_only_gain_whether_it_was_extended"
+      ]
+    },
+    "FR4.1": {
+      "covered": true,
+      "test_ids": [
+        "web::src/App.test.tsx::새 반납 기한은 기한 다음 날부터 30일 뒤까지이고 한 번뿐이라는 설명이 이어져 있다",
+        "web::src/App.test.tsx::기한이 오늘인 대여에도 연장 입력이 있다",
+        "web::src/App.test.tsx::처리하는 동안에는 연장 버튼이 꺼져 두 번 눌러도 한 번만 보낸다"
+      ]
+    },
+    "FR4.2": {
+      "covered": true,
+      "test_ids": [
+        "web::src/App.test.tsx::연장할 수 없는 대여에는 연장 입력과 안내가 없다"
+      ]
+    },
+    "FR4.3": {
+      "covered": true,
+      "test_ids": [
+        "web::src/App.test.tsx::날짜를 골라 연장하면 새 기한과 연장함이 보이고 연장 입력이 사라진다",
+        "web::src/App.test.tsx::연장함은 연장한 대여에만 상태와 상관없이 보인다"
+      ]
+    },
+    "FR4.4": {
+      "covered": true,
+      "test_ids": [
+        "web::src/App.test.tsx::연장이 거절되면 서버의 이유가 보이고 고른 날짜가 남으며 목록을 다시 읽지 않는다",
+        "web::src/App.test.tsx::서버에 연결하지 못해도 고른 날짜가 남는다"
+      ]
+    },
+    "NFR1.1": {
+      "covered": true,
+      "test_ids": [
+        "api::tests.test_extensions::test_only_one_of_simultaneous_extensions_succeeds"
+      ]
+    },
+    "NFR1.2": {
+      "covered": true,
+      "test_ids": [
+        "api::tests.test_extensions::test_extension_loses_to_the_request_that_finished_first[return-None-reason0-left0-records0]",
+        "api::tests.test_extensions::test_extension_loses_to_the_request_that_finished_first[extend-body1-reason1-left1-records1]"
+      ]
+    },
+    "NFR1.3": {
+      "covered": true,
+      "test_ids": [
+        "api::tests.test_extensions::test_only_one_of_simultaneous_extensions_succeeds",
+        "api::tests.test_extensions::test_extension_loses_to_the_request_that_finished_first[return-None-reason0-left0-records0]",
+        "api::tests.test_extensions::test_extension_loses_to_the_request_that_finished_first[extend-body1-reason1-left1-records1]"
+      ]
+    },
+    "NFR2.1": {
+      "covered": true,
+      "test_ids": [
+        "api::tests.test_extensions::test_failure_to_save_the_record_keeps_the_old_due_date[constraint]",
+        "api::tests.test_extensions::test_failure_to_save_the_record_keeps_the_old_due_date[other]"
+      ]
+    },
+    "NFR2.2": {
+      "covered": true,
+      "test_ids": [
+        "api::tests.test_extensions::test_record_that_appeared_while_saving_means_already_extended",
+        "api::tests.test_extensions::test_failure_to_save_the_record_keeps_the_old_due_date[constraint]",
+        "api::tests.test_extensions::test_failure_to_save_the_record_keeps_the_old_due_date[other]"
+      ]
+    },
+    "NFR3.1": {
+      "covered": true,
+      "test_ids": [
+        "api::tests.test_extensions::test_starting_on_an_old_database_only_adds_the_extension_table",
+        "api::tests.test_extensions::test_old_loan_is_extended_and_stays_extended_after_a_restart"
+      ]
+    },
+    "NFR3.2": {
+      "covered": true,
+      "test_ids": [
+        "api::tests.test_extensions::test_old_loan_is_extended_and_stays_extended_after_a_restart"
+      ]
+    },
+    "NFR4.1": {
+      "covered": true,
+      "test_ids": [
+        "api::tests.test_extensions::test_extending_requires_login"
+      ]
+    },
+    "NFR4.2": {
+      "covered": true,
+      "test_ids": [
+        "api::tests.test_extensions::test_loan_of_someone_else_looks_like_a_missing_one[body0-404]",
+        "api::tests.test_extensions::test_loan_of_someone_else_looks_like_a_missing_one[body1-404]",
+        "api::tests.test_extensions::test_loan_of_someone_else_looks_like_a_missing_one[body2-422]",
+        "api::tests.test_extensions::test_loan_of_someone_else_looks_like_a_missing_one[body3-422]",
+        "api::tests.test_extensions::test_loan_of_someone_else_looks_like_a_missing_one[body4-422]"
+      ]
+    },
+    "NFR4.3": {
+      "covered": true,
+      "test_ids": [
+        "api::tests.test_extensions::test_missing_or_malformed_date_changes_nothing[body0]",
+        "api::tests.test_extensions::test_missing_or_malformed_date_changes_nothing[body1]",
+        "api::tests.test_extensions::test_missing_or_malformed_date_changes_nothing[body2]",
+        "api::tests.test_extensions::test_loan_that_is_not_on_loan_cannot_be_extended[steps0-requested]",
+        "api::tests.test_extensions::test_loan_that_is_not_on_loan_cannot_be_extended[steps1-rejected]",
+        "api::tests.test_extensions::test_loan_that_is_not_on_loan_cannot_be_extended[steps2-returned]",
+        "api::tests.test_extensions::test_second_extension_is_refused_whoever_went_first[member]",
+        "api::tests.test_extensions::test_second_extension_is_refused_whoever_went_first[manager]",
+        "api::tests.test_extensions::test_new_due_date_is_at_most_30_days_from_today"
+      ]
+    },
+    "NFR4.4": {
+      "covered": true,
+      "test_ids": [
+        "api::tests.test_extensions::test_loan_responses_only_gain_whether_it_was_extended"
+      ]
+    },
+    "NFR5.1": {
+      "covered": true,
+      "test_ids": [
+        "api::tests.test_extensions::test_listing_takes_as_many_queries_for_20_loans_as_for_one"
+      ]
+    },
+    "NFR6.1": {
+      "covered": true,
+      "test_ids": [
+        "web::src/App.test.tsx::새 반납 기한은 기한 다음 날부터 30일 뒤까지이고 한 번뿐이라는 설명이 이어져 있다"
+      ]
+    },
+    "NFR6.2": {
+      "covered": true,
+      "test_ids": [
+        "web::src/App.test.tsx::키보드만으로 연장한다"
+      ]
+    }
+  },
+  "summary": {
+    "total": 91,
+    "passed": 91,
+    "failed": 0,
+    "skipped": 0
+  }
+}

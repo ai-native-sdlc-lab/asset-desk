@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "templates": {
+    "templates/test-pro-integration-test-plan.md": {
+      "sha256": "de3a50b17c8073485c84c8efad63cc3075db91bfdf4acab3fe22ef4afa17f765",
+      "kept": []
+    }
+  }
+}
