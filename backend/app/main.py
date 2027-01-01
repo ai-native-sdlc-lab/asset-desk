@@ -15,6 +15,7 @@ from app.config import DATABASE_URL
 from app.db import build_engine, build_session_factory, get_session
 from app.models import Base, Loan, User
 from app.schemas import (
+    ExtensionRead,
     ItemCreate,
     ItemRead,
     LoanCreate,
@@ -118,6 +119,17 @@ def return_loan(loan_id: int, user: CurrentUser, db: Db, now: Now) -> LoanRead:
 @router.post("/loans/{loan_id}/extend")
 def extend_loan(loan_id: int, body: LoanExtend, user: CurrentUser, db: Db, now: Now) -> LoanRead:
     return _loan_read(services.extend_loan(db, user, loan_id, body.due_date, now), now)
+
+
+@router.get("/loans/{loan_id}/extension")
+def get_extension(loan_id: int, _user: CurrentUser, db: Db) -> ExtensionRead:
+    extension = services.get_extension(db, loan_id)
+    return ExtensionRead(
+        previous_due_date=extension.previous_due_date,
+        new_due_date=extension.new_due_date,
+        extended_by=extension.extended_by.username,
+        extended_at=extension.extended_at,
+    )
 
 
 def _loan_read(loan: Loan, now: datetime) -> LoanRead:

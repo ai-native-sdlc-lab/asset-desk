@@ -236,6 +236,17 @@ def extend_loan(db: Session, actor: User, loan_id: int, due_date: date, now: dat
         raise
 
 
+def get_extension(db: Session, loan_id: int) -> LoanExtension:
+    extension = db.scalar(
+        select(LoanExtension)
+        .options(joinedload(LoanExtension.extended_by))
+        .where(LoanExtension.loan_id == loan_id)
+    )
+    if extension is None:
+        raise NotFound("연장 기록이 없습니다")
+    return extension
+
+
 def is_overdue(loan: Loan, now: datetime) -> bool:
     return loan.status is LoanStatus.APPROVED and loan.due_date < business_date(now)
 

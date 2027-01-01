@@ -81,3 +81,8 @@
     "web::src/App.test.tsx::서버에 연결하지 못해도 고른 날짜가 남는다",
     "web::src/App.test.tsx::처리하는 동안에는 연장 버튼이 꺼져 두 번 눌러도 한 번만 보낸다",
 ]
+"REQ-013" = [
+    "api::tests.test_extensions::test_history_shows_both_due_dates_who_extended_and_when",
+    "api::tests.test_extensions::test_history_of_a_loan_never_extended_is_not_found",
+    "api::tests.test_extensions::test_history_requires_login",
+]

@@ -51,6 +51,13 @@ class LoanExtend(BaseModel):
     due_date: date
 
 
+class ExtensionRead(BaseModel):
+    previous_due_date: date
+    new_due_date: date
+    extended_by: str
+    extended_at: datetime
+
+
 class LoanRead(BaseModel):
     id: int
     item_id: int

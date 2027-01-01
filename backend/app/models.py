@@ -118,3 +118,5 @@ class LoanExtension(Base):
     new_due_date: Mapped[date]
     extended_by_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
     extended_at: Mapped[datetime] = mapped_column(UtcDateTime)
+
+    extended_by: Mapped[User] = relationship()
