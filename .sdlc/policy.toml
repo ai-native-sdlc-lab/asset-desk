@@ -20,6 +20,7 @@ other_paths = [
     "README.md",
     "aidlc/**/*.json",
     "aidlc/**/*.md",
+    "aidlc/**/*.tsv",
     "aidlc/**/.gitkeep",
     "frontend/src/**/*.css",
 ]
