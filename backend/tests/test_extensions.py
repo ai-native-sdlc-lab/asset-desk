@@ -609,3 +609,46 @@ def test_failure_to_save_the_record_keeps_the_old_due_date(
 
     assert response.status_code == 500
     assert stored(client, loan_id) == before
+
+
+# --- 연장 기록 조회 ---
+
+
+def read_history(client, headers, loan_id):
+    return client.get(f"/api/loans/{loan_id}/extension", headers=headers)
+
+
+@pytest.mark.parametrize("viewer", ["member", "manager"])
+def test_history_shows_both_due_dates_who_extended_and_when(
+    client, manager, member, login, laptop, clock, viewer
+):
+    loan_id = approved_loan(client, member, manager, laptop)
+    clock.advance(minutes=30)
+    extend(client, manager, loan_id, "2026-03-25")
+
+    response = read_history(client, login(viewer), loan_id)
+
+    assert response.status_code == 200
+    assert response.json() == {
+        "previous_due_date": "2026-03-20",
+        "new_due_date": "2026-03-25",
+        "extended_by": "manager",
+        "extended_at": "2026-03-10T00:30:00Z",
+    }
+
+
+def test_history_of_a_loan_never_extended_is_not_found(client, manager, member, laptop):
+    loan_id = approved_loan(client, member, manager, laptop)
+
+    response = read_history(client, member, loan_id)
+
+    assert (response.status_code, response.json()) == (404, {"detail": "연장 기록이 없습니다"})
+
+
+def test_history_requires_login(client, manager, member, laptop):
+    loan_id = approved_loan(client, member, manager, laptop)
+    extend(client, member, loan_id)
+
+    response = read_history(client, {}, loan_id)
+
+    assert (response.status_code, response.json()) == (401, {"detail": "로그인이 필요합니다"})

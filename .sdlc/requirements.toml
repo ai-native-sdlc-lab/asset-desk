@@ -59,3 +59,8 @@ source = "aidlc/spaces/default/intents/270101-loan-due-extension/inception/requi
 id = "REQ-012"
 title = "대여 내역 화면에서 연장한다"
 source = "aidlc/spaces/default/intents/270101-loan-due-extension/inception/requirements-analysis/requirements.md#FR4"
+
+[[requirements]]
+id = "REQ-013"
+title = "연장한 대여의 연장 기록을 조회한다"
+source = "README.md#업무-규칙"

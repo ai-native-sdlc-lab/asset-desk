@@ -1,0 +1,9 @@
+id = "WORK-0005"
+title = "연장 기록을 조회하고 Python 버전을 고정한다"
+kind = "feature"
+mode = "manual"
+requirements = ["REQ-013"]
+
+[[checkpoints]]
+name = "요구사항, 설계, 코드"
+result = "skipped"
