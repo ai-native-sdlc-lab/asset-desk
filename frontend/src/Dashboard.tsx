@@ -99,6 +99,7 @@ export function Dashboard({ session, onSessionEnd }: Props) {
           onApprove={(id) => run(() => api.approveLoan(token, id))}
           onReject={(id, reason) => run(() => api.rejectLoan(token, id, reason))}
           onReturn={(id) => run(() => api.returnLoan(token, id))}
+          onExtend={(id, dueDate) => run(() => api.extendLoan(token, id, dueDate))}
         />
       </section>
     </>

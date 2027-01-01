@@ -105,3 +105,16 @@ class Loan(Base):
 
     item: Mapped[Item] = relationship()
     borrower: Mapped[User] = relationship(foreign_keys=[borrower_id])
+    extension: Mapped["LoanExtension | None"] = relationship()
+
+
+class LoanExtension(Base):
+    __tablename__ = "loan_extensions"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    # 테이블의 제약이 아니라 인덱스라서, 횟수를 바꿀 때 데이터를 옮기지 않고 지울 수 있다.
+    loan_id: Mapped[int] = mapped_column(ForeignKey("loans.id"), unique=True, index=True)
+    previous_due_date: Mapped[date]
+    new_due_date: Mapped[date]
+    extended_by_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    extended_at: Mapped[datetime] = mapped_column(UtcDateTime)

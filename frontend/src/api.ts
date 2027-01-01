@@ -23,6 +23,8 @@ export interface Loan {
   due_date: string;
   status: LoanStatus;
   overdue: boolean;
+  // 서버는 늘 보낸다. 이 항목이 없던 때 쓴 코드도 타입 검사를 통과하게 선택 항목으로 둔다.
+  extended?: boolean;
   requested_at: string;
   reject_reason: string | null;
 }
@@ -82,3 +84,6 @@ export const rejectLoan = (token: string, id: number, reason: string) =>
 
 export const returnLoan = (token: string, id: number) =>
   call<Loan>("POST", `/loans/${id}/return`, token);
+
+export const extendLoan = (token: string, id: number, dueDate: string) =>
+  call<Loan>("POST", `/loans/${id}/extend`, token, { due_date: dueDate });

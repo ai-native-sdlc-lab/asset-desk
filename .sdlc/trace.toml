@@ -39,3 +39,45 @@
     "api::tests.test_loans::test_today_follows_seoul_time",
     "web::src/App.test.tsx::날짜는 서울 시간을 따른다",
 ]
+"REQ-009" = [
+    "api::tests.test_extensions::test_borrower_extends_and_only_the_due_date_changes",
+    "api::tests.test_extensions::test_extended_loan_is_overdue_the_day_after_the_new_due_date",
+    "api::tests.test_extensions::test_manager_extends_loans_of_others_and_their_own",
+    "api::tests.test_extensions::test_loan_of_someone_else_looks_like_a_missing_one",
+    "api::tests.test_extensions::test_extending_requires_login",
+    "web::src/App.test.tsx::관리자는 남의 대여도 연장한다",
+]
+"REQ-010" = [
+    "api::tests.test_extensions::test_loan_that_is_not_on_loan_cannot_be_extended",
+    "api::tests.test_extensions::test_loan_due_today_is_extended_but_an_overdue_one_stays_overdue",
+    "api::tests.test_extensions::test_new_due_date_must_be_later_than_the_current_one",
+    "api::tests.test_extensions::test_new_due_date_is_at_most_30_days_from_today",
+    "api::tests.test_extensions::test_30_days_are_counted_from_the_seoul_date",
+    "api::tests.test_extensions::test_second_extension_is_refused_whoever_went_first",
+    "api::tests.test_extensions::test_first_reason_in_the_agreed_order_is_reported",
+    "api::tests.test_extensions::test_missing_or_malformed_date_changes_nothing",
+    "api::tests.test_extensions::test_only_one_of_simultaneous_extensions_succeeds",
+    "api::tests.test_extensions::test_extension_loses_to_the_request_that_finished_first",
+    "api::tests.test_extensions::test_due_date_changed_for_an_unknown_reason_is_refused",
+    "api::tests.test_extensions::test_record_that_appeared_while_saving_means_already_extended",
+]
+"REQ-011" = [
+    "api::tests.test_extensions::test_record_keeps_both_due_dates_who_extended_and_when",
+    "api::tests.test_extensions::test_list_tells_extended_loans_from_the_others",
+    "api::tests.test_extensions::test_loan_responses_only_gain_whether_it_was_extended",
+    "api::tests.test_extensions::test_database_refuses_a_second_record_of_the_same_loan",
+    "api::tests.test_extensions::test_failure_to_save_the_record_keeps_the_old_due_date",
+    "api::tests.test_extensions::test_starting_on_an_old_database_only_adds_the_extension_table",
+    "api::tests.test_extensions::test_old_loan_is_extended_and_stays_extended_after_a_restart",
+]
+"REQ-012" = [
+    "web::src/App.test.tsx::새 반납 기한은 기한 다음 날부터 30일 뒤까지이고 한 번뿐이라는 설명이 이어져 있다",
+    "web::src/App.test.tsx::날짜를 골라 연장하면 새 기한과 연장함이 보이고 연장 입력이 사라진다",
+    "web::src/App.test.tsx::키보드만으로 연장한다",
+    "web::src/App.test.tsx::기한이 오늘인 대여에도 연장 입력이 있다",
+    "web::src/App.test.tsx::연장할 수 없는 대여에는 연장 입력과 안내가 없다",
+    "web::src/App.test.tsx::연장함은 연장한 대여에만 상태와 상관없이 보인다",
+    "web::src/App.test.tsx::연장이 거절되면 서버의 이유가 보이고 고른 날짜가 남으며 목록을 다시 읽지 않는다",
+    "web::src/App.test.tsx::서버에 연결하지 못해도 고른 날짜가 남는다",
+    "web::src/App.test.tsx::처리하는 동안에는 연장 버튼이 꺼져 두 번 눌러도 한 번만 보낸다",
+]
