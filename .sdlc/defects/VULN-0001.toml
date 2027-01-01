@@ -1,0 +1,15 @@
+id = "VULN-0001"
+title = "로그인한 직원이 다른 직원의 대여 연장 기록을 조회할 수 있다"
+kind = "vulnerability"
+type = "CWE-639"
+severity = "high"
+status = "closed"
+location = "backend/app/services.py:239"
+found_by = "vulnerability-finder"
+verified_by = "finding-verifier"
+fingerprints = []
+regression_tests = [
+    "api::tests.test_extensions::test_history_of_someone_elses_loan_is_hidden",
+    "api::tests.test_extensions::test_history_does_not_reveal_which_loans_exist_or_were_extended",
+]
+rule = "vuln-0001.yaml"

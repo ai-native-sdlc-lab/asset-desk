@@ -1,0 +1,29 @@
+# VULN-0001: 대여 번호만 받고 누구의 대여인지 확인하지 않아 남의 기록이 보였다.
+# 대여 번호를 받는 업무 함수는 이름과 상관없이 아래 둘 중 하나로 대여를 찾아야 한다.
+#   _get_visible_loan: 빌린 사람과 관리자만 찾을 수 있다
+#   _get_loan_to_decide: 관리자만 찾을 수 있다
+# 권한을 확인하는 함수를 새로 만들면 여기에도 더한다.
+rules:
+  - id: loan-id-without-access-check
+    languages: [python]
+    severity: ERROR
+    message: 대여 번호를 받는 함수가 누구의 대여인지 확인하지 않는다
+    paths:
+      include: ["backend/app/services.py"]
+    patterns:
+      - pattern: |
+          def $F(..., loan_id: $T, ...):
+              ...
+      - pattern-not: |
+          def $F(..., loan_id: $T, ...):
+              ...
+              _get_visible_loan(...)
+              ...
+      - pattern-not: |
+          def $F(..., loan_id: $T, ...):
+              ...
+              _get_loan_to_decide(...)
+              ...
+      - metavariable-regex:
+          metavariable: $F
+          regex: ^(?!_get_visible_loan$)

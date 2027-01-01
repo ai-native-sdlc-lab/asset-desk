@@ -33,7 +33,11 @@
     "api::tests.test_loans::test_decision_and_return_happen_only_once",
     "api::tests.test_loans::test_member_sees_only_own_loans",
 ]
-"REQ-007" = ["api::tests.test_loans::test_member_sees_only_own_loans"]
+"REQ-007" = [
+    "api::tests.test_loans::test_member_sees_only_own_loans",
+    "api::tests.test_extensions::test_history_of_someone_elses_loan_is_hidden",
+    "api::tests.test_extensions::test_history_does_not_reveal_which_loans_exist_or_were_extended",
+]
 "REQ-008" = [
     "api::tests.test_loans::test_overdue_starts_the_day_after_due_date",
     "api::tests.test_loans::test_today_follows_seoul_time",
@@ -85,4 +89,6 @@
     "api::tests.test_extensions::test_history_shows_both_due_dates_who_extended_and_when",
     "api::tests.test_extensions::test_history_of_a_loan_never_extended_is_not_found",
     "api::tests.test_extensions::test_history_requires_login",
+    "api::tests.test_extensions::test_history_of_a_missing_loan_is_a_missing_loan",
+    "api::tests.test_extensions::test_manager_is_told_that_a_loan_was_never_extended",
 ]
