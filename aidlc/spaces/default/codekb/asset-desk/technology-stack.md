@@ -6,10 +6,12 @@
 
 | 언어 | 버전 | 쓰는 곳 | 근거 |
 |---|---|---|---|
-| Python | 3.12 이상 | `backend/` | `backend/pyproject.toml:5` |
+| Python | 3.13만(`>=3.13,<3.14`) | `backend/` | `backend/pyproject.toml:5`, `backend/uv.lock:3` |
 | TypeScript | 선언 `^5.6.0`, 잠금 5.9.3 | `frontend/` | `frontend/package.json:24` |
-| Node.js | 20 이상 | frontend 도구 | `README.md:18`. `package.json`에는 적혀 있지 않다 |
+| Node.js | 20 이상 | frontend 도구 | `README.md:20`. `package.json`에는 적혀 있지 않다 |
 | CSS, HTML | | `frontend/` | `frontend/src/styles.css`, `frontend/index.html` |
+
+Python은 개발 PC와 CI에서 커버리지가 세는 줄이 달라 3.13으로 고정했다(커밋 `015234b`). `README.md:20`에는 아직 3.12 이상이라고 적혀 있다.
 
 TypeScript는 `strict`, `noUncheckedIndexedAccess`, `noUnusedLocals`, `noUnusedParameters`를 켜고 대상은 ES2022다(`frontend/tsconfig.json`).
 
@@ -38,7 +40,7 @@ TypeScript는 `strict`, `noUncheckedIndexedAccess`, `noUnusedLocals`, `noUnusedP
 ## Data Store
 
 - 기본은 SQLite 파일 `backend/asset_desk.db`다(서버를 `backend/`에서 실행할 때). `DATABASE_URL` 환경 변수로 바꾼다(`backend/app/config.py:7`).
-- SQLite에서만 시험했다(`README.md:46`). 다른 DB의 드라이버는 의존성에 없다.
+- SQLite에서만 시험했다(`README.md:48`). 다른 DB의 드라이버는 의존성에 없다.
 - 마이그레이션 도구는 없다.
 
 ## Development and Test Tools
@@ -61,5 +63,5 @@ TypeScript는 `strict`, `noUncheckedIndexedAccess`, `noUnusedLocals`, `noUnusedP
 ## CI and Delivery
 
 - GitHub Actions가 외부 하네스의 재사용 워크플로를 부른다(`.github/workflows/`).
-- 게이트 설정에 Semgrep 규칙 묶음이 있다(`.sdlc/policy.toml:32-42`).
+- 게이트 설정에 Semgrep 규칙 묶음이 있다(`.sdlc/policy.toml:33-43`).
 - Dockerfile, IaC, 배포 설정은 없다. 운영 환경에서 화면 파일을 어떻게 제공하는지도 저장소에 없다.

@@ -1,0 +1,20 @@
+{
+  "stage": "code-generation",
+  "upstream_ids": ["FR1.1", "FR1.2", "FR1.3", "FR2.1", "FR2.2", "FR2.3", "FR3.1", "NFR1.1", "NFR1.2", "NFR2.1", "NFR2.2", "NFR2.3", "NFR3.1", "NFR3.2"],
+  "coverage": [
+    { "id": "FR1.1", "status": "OK", "target": "backend/app/services.py" },
+    { "id": "FR1.2", "status": "OK", "target": "backend/app/services.py" },
+    { "id": "FR1.3", "status": "OK", "target": "backend/app/services.py" },
+    { "id": "FR2.1", "status": "OK", "target": "backend/tests/test_extensions.py" },
+    { "id": "FR2.2", "status": "OK", "target": "backend/tests/test_extensions.py" },
+    { "id": "FR2.3", "status": "OK", "target": "backend/tests/test_extensions.py" },
+    { "id": "FR3.1", "status": "OK", "target": "README.md" },
+    { "id": "NFR1.1", "status": "OK", "target": "backend/tests/test_extensions.py" },
+    { "id": "NFR1.2", "status": "Deferred", "target": "승인된 계획에 따라 Build and Test에서 .sdlc/defects/VULN-0001.toml에 재현 테스트를 적는다" },
+    { "id": "NFR2.1", "status": "Deferred", "target": "승인된 계획에 따라 Build and Test에서 .sdlc/rules/vuln-0001.yaml을 만든다" },
+    { "id": "NFR2.2", "status": "Deferred", "target": "승인된 계획에 따라 Build and Test에서 .sdlc/rules/vuln-0001.yaml을 만든다" },
+    { "id": "NFR2.3", "status": "Deferred", "target": "승인된 계획에 따라 Build and Test에서 .sdlc/rules/vuln-0001.yaml을 만든다" },
+    { "id": "NFR3.1", "status": "OK", "target": "backend/tests/test_extensions.py" },
+    { "id": "NFR3.2", "status": "OK", "target": "backend/app/schemas.py" }
+  ]
+}
