@@ -47,6 +47,10 @@ class LoanReject(BaseModel):
     reason: Reason
 
 
+class LoanExtend(BaseModel):
+    due_date: date
+
+
 class LoanRead(BaseModel):
     id: int
     item_id: int
@@ -56,5 +60,6 @@ class LoanRead(BaseModel):
     due_date: date
     status: LoanStatus
     overdue: bool
+    extended: bool
     requested_at: datetime
     reject_reason: str | None

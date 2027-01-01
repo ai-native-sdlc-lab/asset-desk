@@ -15,7 +15,7 @@ from app.config import (
     MAX_LOAN_QUANTITY,
     SESSION_LIFETIME,
 )
-from app.models import Item, Loan, LoanStatus, LoginSession, Role, User
+from app.models import Item, Loan, LoanExtension, LoanStatus, LoginSession, Role, User
 from app.security import (
     DUMMY_PASSWORD_HASH,
     hash_password,
@@ -43,6 +43,10 @@ class Conflict(DomainError):
 
 class Invalid(DomainError):
     pass
+
+
+# 대여가 그 사이 바뀌었거나 처리할 상태가 아닐 때의 공통 문장.
+LOAN_CHANGED = "이미 처리되었거나 처리할 수 없는 상태입니다"
 
 
 def business_date(now: datetime) -> date:
@@ -113,7 +117,11 @@ def create_item(db: Session, actor: User, name: str, total_quantity: int) -> Ite
 
 
 def list_loans(db: Session, actor: User) -> Sequence[Loan]:
-    query = select(Loan).options(joinedload(Loan.item), joinedload(Loan.borrower)).order_by(Loan.id)
+    query = (
+        select(Loan)
+        .options(joinedload(Loan.item), joinedload(Loan.borrower), joinedload(Loan.extension))
+        .order_by(Loan.id)
+    )
     if actor.role is not Role.MANAGER:
         query = query.where(Loan.borrower_id == actor.id)
     return db.scalars(query).all()
@@ -192,6 +200,42 @@ def return_loan(db: Session, actor: User, loan_id: int, now: datetime) -> Loan:
     return _commit_and_refresh(db, loan)
 
 
+def extend_loan(db: Session, actor: User, loan_id: int, due_date: date, now: datetime) -> Loan:
+    loan = _get_visible_loan(db, actor, loan_id)
+    _check_extendable(loan, due_date, now)
+    # 검사한 뒤에 반납이나 다른 연장이 먼저 끝났으면 바꾸지 않는다.
+    changed = _update(
+        db,
+        update(Loan)
+        .where(
+            Loan.id == loan.id,
+            Loan.status == LoanStatus.APPROVED,
+            Loan.due_date == loan.due_date,
+        )
+        .values(due_date=due_date),
+    )
+    if not changed:
+        db.rollback()  # 되돌리면 loan을 다시 읽으므로 바뀐 내용으로 이유를 찾는다.
+        _check_extendable(loan, due_date, now)
+        raise Conflict(LOAN_CHANGED)
+    db.add(
+        LoanExtension(
+            loan_id=loan.id,
+            previous_due_date=loan.due_date,
+            new_due_date=due_date,
+            extended_by_id=actor.id,
+            extended_at=now,
+        )
+    )
+    try:
+        return _commit_and_refresh(db, loan)
+    except IntegrityError:
+        db.rollback()
+        # 이미 연장된 대여면 그 이유로 거절하고, 아니면 모르는 오류이므로 숨기지 않는다.
+        _check_extendable(loan, due_date, now)
+        raise
+
+
 def is_overdue(loan: Loan, now: datetime) -> bool:
     return loan.status is LoanStatus.APPROVED and loan.due_date < business_date(now)
 
@@ -220,6 +264,20 @@ def _get_loan_to_decide(db: Session, actor: User, loan_id: int) -> Loan:
     return loan
 
 
+def _check_extendable(loan: Loan, due_date: date, now: datetime) -> None:
+    """가장 먼저 걸린 이유로 거절한다. 날짜를 바꿔도 소용없는 이유를 앞에 둔다."""
+    if loan.status is not LoanStatus.APPROVED:
+        raise Conflict("대여 중인 비품만 연장할 수 있습니다")
+    if is_overdue(loan, now):
+        raise Conflict("연체된 대여는 연장할 수 없습니다")
+    if loan.extension is not None:
+        raise Conflict("이미 연장한 대여입니다. 연장은 한 번만 할 수 있습니다")
+    if due_date <= loan.due_date:
+        raise Invalid("새 반납 기한은 지금 기한보다 늦어야 합니다")
+    if due_date > business_date(now) + timedelta(days=MAX_LOAN_DAYS):
+        raise Invalid(f"새 반납 기한은 오늘부터 {MAX_LOAN_DAYS}일 이내여야 합니다")
+
+
 def _change_status(db: Session, loan: Loan, expected: LoanStatus, **values: Any) -> None:
     """현재 상태가 expected일 때만 바꾼다. 동시에 처리하면 한쪽만 성공한다."""
     changed = _update(
@@ -227,7 +285,7 @@ def _change_status(db: Session, loan: Loan, expected: LoanStatus, **values: Any)
     )
     if not changed:
         db.rollback()
-        raise Conflict("이미 처리되었거나 처리할 수 없는 상태입니다")
+        raise Conflict(LOAN_CHANGED)
 
 
 def _update(db: Session, statement: Update) -> int:

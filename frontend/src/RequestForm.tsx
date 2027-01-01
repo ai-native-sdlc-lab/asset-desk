@@ -7,6 +7,9 @@ interface Props {
   onSubmit: (itemId: number, quantity: number, dueDate: string) => Promise<boolean>;
 }
 
+/** 신청과 연장의 반납 기한 한도. 서버의 MAX_LOAN_DAYS와 같아야 한다. */
+export const MAX_LOAN_DAYS = 30;
+
 /** 서버와 같은 기준인 서울 날짜를 YYYY-MM-DD로 돌려준다. */
 export function seoulDate(now: Date, addDays = 0): string {
   const shifted = new Date(now.getTime() + addDays * 24 * 60 * 60 * 1000);
@@ -56,7 +59,7 @@ export function RequestForm({ items, busy, onSubmit }: Props) {
         <input
           type="date"
           min={seoulDate(new Date())}
-          max={seoulDate(new Date(), 30)}
+          max={seoulDate(new Date(), MAX_LOAN_DAYS)}
           value={dueDate}
           onChange={(event) => setDueDate(event.target.value)}
           required

@@ -39,3 +39,23 @@ source = "README.md#업무-규칙"
 id = "REQ-008"
 title = "연체와 날짜는 서울 시간을 따른다"
 source = "README.md#업무-규칙"
+
+[[requirements]]
+id = "REQ-009"
+title = "빌린 사람이나 관리자가 승인 없이 반납 기한을 연장한다"
+source = "aidlc/spaces/default/intents/270101-loan-due-extension/inception/requirements-analysis/requirements.md#FR1"
+
+[[requirements]]
+id = "REQ-010"
+title = "연장할 수 있는 대여와 새 반납 기한에 제한이 있다"
+source = "aidlc/spaces/default/intents/270101-loan-due-extension/inception/requirements-analysis/requirements.md#FR2"
+
+[[requirements]]
+id = "REQ-011"
+title = "연장한 기록을 남긴다"
+source = "aidlc/spaces/default/intents/270101-loan-due-extension/inception/requirements-analysis/requirements.md#FR3"
+
+[[requirements]]
+id = "REQ-012"
+title = "대여 내역 화면에서 연장한다"
+source = "aidlc/spaces/default/intents/270101-loan-due-extension/inception/requirements-analysis/requirements.md#FR4"

@@ -18,6 +18,7 @@ from app.schemas import (
     ItemCreate,
     ItemRead,
     LoanCreate,
+    LoanExtend,
     LoanRead,
     LoanReject,
     LoginRequest,
@@ -114,6 +115,11 @@ def return_loan(loan_id: int, user: CurrentUser, db: Db, now: Now) -> LoanRead:
     return _loan_read(services.return_loan(db, user, loan_id, now), now)
 
 
+@router.post("/loans/{loan_id}/extend")
+def extend_loan(loan_id: int, body: LoanExtend, user: CurrentUser, db: Db, now: Now) -> LoanRead:
+    return _loan_read(services.extend_loan(db, user, loan_id, body.due_date, now), now)
+
+
 def _loan_read(loan: Loan, now: datetime) -> LoanRead:
     return LoanRead(
         id=loan.id,
@@ -124,6 +130,7 @@ def _loan_read(loan: Loan, now: datetime) -> LoanRead:
         due_date=loan.due_date,
         status=loan.status,
         overdue=services.is_overdue(loan, now),
+        extended=loan.extension is not None,
         requested_at=loan.requested_at,
         reject_reason=loan.reject_reason,
     )

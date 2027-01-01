@@ -1,0 +1,5 @@
+id = "WORK-0003"
+title = "대여한 비품의 반납 기한을 연장한다"
+kind = "feature"
+mode = "manual"
+requirements = ["REQ-009", "REQ-010", "REQ-011", "REQ-012"]
